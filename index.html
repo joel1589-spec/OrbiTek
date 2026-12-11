@@ -1,452 +1,401 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orbitek — Une technologie à portée mondiale</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%230B1B3A%22%2F%3E%3Cg%20transform%3D%22translate%2814%2028%29%20scale%281%29%22%3E%3Csvg%20viewBox%3D%220%200%20100%2072%22%20width%3D%22100%22%20height%3D%2272%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22c%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2242%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20transform%3D%22rotate%28-25%2050%2036%29%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2236%22%20rx%3D%2243%22%20ry%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%231FBBAA%22%20stroke-width%3D%226.5%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2233%22%20r%3D%2221%22%20fill%3D%22%23fff%22%20clip-path%3D%22url%28%23c%29%22%2F%3E%3Cpath%20d%3D%22M7%2036A43%2019%200%200%200%2093%2036%22%20fill%3D%22none%22%20stroke%3D%22%231FBBAA%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2286%22%20cy%3D%2226%22%20r%3D%227.5%22%20fill%3D%22%23FDB813%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbitek — Une technologie à portée mondiale</title>
+<meta name="description" content="Orbitek conçoit, développe et sécurise des solutions numériques : sites web, applications mobiles, API et cybersécurité. Lomé, Togo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%230B1B3A'/%3E%3Cellipse cx='64' cy='66' rx='46' ry='20' transform='rotate(-25 64 66)' fill='none' stroke='%231FBBAA' stroke-width='8'/%3E%3Ccircle cx='62' cy='62' r='20' fill='%23fff'/%3E%3Ccircle cx='96' cy='38' r='9' fill='%23FDB813'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1B3A;--navy2:#142a52;--deep:#07122a;--green:#1FBBAA;--green-hi:#3FD9C8;--green-d:#0E8F86;--gold:#FDB813;--ink:#0B1B3A;--muted:#4b5a73;--line:#dfe5ee;--paper:#f4f6fa;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:96px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);max-width:20ch}
+.lead{color:var(--muted);max-width:60ch;margin-top:14px}
+.dark{background:var(--navy);color:#fff}
+.dark .lead{color:#b4c0d6}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Boutons : vert du logo */
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font:700 1rem/1 inherit;font-family:inherit;border:2px solid var(--green);background:var(--green);color:var(--navy);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:var(--green-hi);border-color:var(--green-hi);transform:translateY(-2px)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.line:hover{background:transparent;border-color:var(--green);color:var(--green)}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-size:1.55rem;font-weight:700;color:#fff;letter-spacing:-.02em}
+.brand svg{width:46px;height:33px}
+.brand b{color:var(--green-hi);font-weight:700}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{color:#fff;padding:10px 16px;border-radius:8px;font-weight:500;transition:color .2s}
+.nav a:hover{color:var(--green)}
+.nav a.btn{padding:11px 22px;margin-left:10px;color:var(--navy)}
+.nav a.btn:hover{color:var(--navy)}
+.burger{display:none;background:none;border:0;padding:10px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.25s}
+
+/* Hero */
+.hero{padding:88px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+h1{font-size:clamp(2.2rem,4.6vw,3.7rem);font-weight:700;max-width:16ch}
+.hero p{color:#b4c0d6;margin-top:22px;max-width:56ch}
+.steps{list-style:none;margin:32px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:baseline;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;font-weight:500}
+.steps li::before{content:counter(s);color:var(--green);font-weight:700}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.mark{width:100%;max-width:440px;margin-inline:auto;animation:in 1s ease both}
+.sat{offset-path:path("M93 36A43 19 0 1 1 7 36A43 19 0 1 1 93 36");animation:orbit 16s linear infinite}
+@keyframes orbit{to{offset-distance:100%}}
+@keyframes in{from{opacity:0;transform:scale(.94) rotate(-4deg)}}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px}
+.service{border-top:4px solid var(--green);padding-top:20px}
+.service h3{font-size:1.2rem;margin-bottom:10px}
+.service p{color:var(--muted);font-size:.97rem}
+
+/* Réalisations */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.project{background:var(--navy2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.project img,.project .ph{aspect-ratio:16/10;width:100%;object-fit:cover;background:var(--deep)}
+.project .ph{display:grid;place-items:center}
+.project .ph svg{width:96px}
+.project div.t{padding:24px}
+.project small{color:var(--green-hi);font-weight:500;font-size:.88rem}
+.project h3{font-size:1.3rem;margin:6px 0 8px}
+.project p{color:#b4c0d6;font-size:.96rem}
+
+/* Pourquoi */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;border:1px solid var(--line);border-radius:var(--r)}
+.why div{padding:30px 26px;border-right:1px solid var(--line)}
+.why div:last-child{border-right:0}
+.why h3{font-size:1.15rem;margin-bottom:8px;color:var(--green-d)}
+.why p{color:var(--muted);font-size:.96rem}
+
+/* Équipe */
+.team-sec{background:var(--paper)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px}
+.member{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.member img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;background:var(--line)}
+.member .b{padding:22px 24px 26px}
+.member h3{font-size:1.1rem}
+.member .role{color:var(--green-d);font-weight:700;font-size:.93rem;margin:4px 0 10px}
+.member .tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;font-size:.8rem;margin-bottom:10px}
+.member p:last-child{color:var(--muted);font-size:.94rem}
+
+/* Contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.infos{list-style:none;margin-top:34px;display:grid;gap:18px}
+.infos li{border-left:3px solid var(--green);padding-left:16px}
+.infos b{display:block;font-size:.9rem;color:var(--green-hi);font-weight:500}
+.infos a:hover{color:var(--green)}
+form{background:#fff;color:var(--ink);border-radius:var(--r);padding:34px}
+form h3{font-size:1.4rem}
+form>p{color:var(--muted);margin:6px 0 22px;font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:500;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(31,187,170,.25)}
+textarea{min-height:130px;resize:vertical}
+form .btn{width:100%;margin-top:22px;padding:15px}
+.msg{display:none;margin-top:16px;padding:12px 14px;border-radius:10px;font-size:.95rem}
+.msg.ok{background:#e3f7f4;color:#0a5f58}
+.msg.err{background:#fdecec;color:#8a1c1c}
+
+/* Pied de page */
+footer{background:var(--deep);color:#b4c0d6;padding:56px 0 28px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .brand{margin-bottom:12px}
+footer h4{color:#fff;font-size:1rem;margin-bottom:12px}
+footer a{display:block;padding:3px 0;transition:color .2s}
+footer a:hover{color:var(--green)}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:.88rem;text-align:center}
+
+
+/* Animations */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.hero .wrap>div>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div>:nth-child(2){animation-delay:.12s}.hero .wrap>div>:nth-child(3){animation-delay:.24s}.hero .wrap>div>:nth-child(4){animation-delay:.36s}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(31,187,170,.28),transparent 65%);animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.hero .wrap{position:relative}
+@keyframes drift{to{transform:translate(-90px,70px) scale(1.15)}}
+.top{transition:box-shadow .3s}
+.top .wrap{transition:height .3s}
+.top.sc{box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.top.sc .wrap{height:62px}
+.nav a:not(.btn){position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%)}
+.btn:hover::after{transform:translateX(120%);transition:transform .7s}
+.service{transition:transform .3s,border-color .3s}
+.service:hover{transform:translateY(-8px);border-color:var(--navy)}
+.project{transition:transform .35s,box-shadow .35s}
+.project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.project img{transition:transform .6s}
+.project:hover img{transform:scale(1.06)}
+.project>img,.project>.ph{overflow:hidden}
+.visit{display:inline-block;margin-top:14px;color:var(--green-hi);font-weight:700;border-bottom:2px solid transparent;transition:border-color .2s}
+.project:hover .visit{border-color:var(--green-hi)}
+.why div{transition:background .3s}
+.why div:hover{background:var(--paper)}
+.member{transition:transform .35s,box-shadow .35s}
+.member:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(11,27,58,.15)}
+.member img{transition:transform .6s}
+.member:hover img{transform:scale(1.04)}
+.member{overflow:hidden}
+
+@media(max-width:960px){
+ .hero .wrap,.contact .wrap{grid-template-columns:1fr;gap:44px}
+ .mark{max-width:300px}
+ .services,.why{grid-template-columns:1fr 1fr}
+ .why div:nth-child(2){border-right:0}
+ .why div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .projects,.team{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ section{padding:68px 0}
+ .burger{display:block}
+ .nav{position:absolute;inset:72px 0 auto 0;background:var(--navy);flex-direction:column;align-items:stretch;padding:12px 20px 24px;display:none;border-bottom:1px solid rgba(255,255,255,.1)}
+ .nav.open{display:flex}
+ .nav a.btn{margin:10px 0 0;text-align:center}
+ .steps,.two{grid-template-columns:1fr}
+ .services,.projects,.team{grid-template-columns:1fr}
+ .why{grid-template-columns:1fr}
+ .why div{border-right:0;border-bottom:1px solid var(--line)}
+ .why div:last-child{border-bottom:0}
+ footer .wrap{grid-template-columns:1fr}
+ form{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="topbar">
-  <a href="#accueil" class="brand">
-    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2072%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22c%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2242%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20transform%3D%22rotate%28-25%2050%2036%29%22%3E%0A%3Cellipse%20cx%3D%2250%22%20cy%3D%2236%22%20rx%3D%2243%22%20ry%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%231FBBAA%22%20stroke-width%3D%226.5%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2233%22%20r%3D%2221%22%20fill%3D%22%230B1B3A%22%20clip-path%3D%22url%28%23c%29%22%2F%3E%0A%3Cpath%20d%3D%22M7%2036A43%2019%200%200%200%2093%2036%22%20fill%3D%22none%22%20stroke%3D%22%231FBBAA%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2286%22%20cy%3D%2226%22%20r%3D%227.5%22%20fill%3D%22%23FDB813%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E" alt="Logo Orbitek">
-    <div><strong>Orbi<span style="display:inline;color:#1FBBAA">tek</span></strong><span>Une technologie à portée mondiale</span></div>
-  </a>
-  <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
-  <nav class="navlinks" id="navLinks">
-    <a href="#accueil">Accueil</a>
-    <a href="#services">Services</a>
-    <a href="#realisations">Nos réalisations</a>
-    <a href="#equipe">Équipe</a>
-    <a href="https://wa.me/22871276330" target="_blank" rel="noopener" class="nav-cta">Nous contacter</a>
-  </nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="dome"><rect width="100" height="42"/></clipPath>
+    <symbol id="logo" viewBox="0 0 100 72">
+      <g transform="rotate(-25 50 36)">
+        <ellipse cx="50" cy="36" rx="43" ry="19" fill="none" stroke="#1FBBAA" stroke-width="6.5"/>
+        <circle cx="50" cy="33" r="21" fill="var(--planet,#fff)" clip-path="url(#dome)"/>
+        <path d="M7 36A43 19 0 0 0 93 36" fill="none" stroke="#1FBBAA" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="86" cy="26" r="7.5" fill="#FDB813"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#accueil" class="brand" aria-label="Orbitek, accueil">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span>Orbi<b>tek</b></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#realisations">Nos réalisations</a>
+      <a href="#equipe">Équipe</a>
+      <a href="#contact" class="btn">Nous contacter</a>
+    </nav>
+  </div>
 </header>
+
 <main>
-<section id="accueil" class="intro-hero">
-  <div class="container intro-grid">
-    <div class="intro-copy reveal">
-      <span class="eyebrow">Orbitek</span>
+<section id="accueil" class="hero dark">
+  <div class="wrap">
+    <div>
       <h1>Transformer les problèmes réels en solutions numériques utiles.</h1>
-      <p>De nombreuses entreprises, écoles et organisations ont des idées, mais manquent d’outils fiables, de visibilité digitale, de sécurité et d’accompagnement technique. Orbitek intervient pour clarifier le besoin, concevoir la solution, développer, sécuriser et accompagner.</p>
-      <div class="intro-flow">
-        <div><b>01</b><span>Comprendre le problème</span></div>
-        <div><b>02</b><span>Concevoir une solution adaptée</span></div>
-        <div><b>03</b><span>Développer, tester et sécuriser</span></div>
-        <div><b>04</b><span>Livrer, suivre et améliorer</span></div>
-      </div>
-      <p class="impact">Notre mission : rendre la technologie plus accessible, plus sûre et plus utile pour créer un impact concret autour de nous.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#realisations">Voir nos réalisations</a>
-        <a class="btn ghost" href="https://wa.me/22871276330" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
-      </div>
-    </div>
-    <div class="intro-visual reveal delay-1">
-      <div class="tech-image">
-        <div class="hud-card code-card"><span>$ deploy smart-solution</span><span>backend_api online</span><span>security_check passed</span><strong>✓ livraison fiable</strong></div>
-        <div class="hud-card badge-a">💻 Production Web • Mobile • API</div>
-        <div class="hud-card badge-b">🛡️ Sécurité • Audit • Protection</div>
+      <p>De nombreuses entreprises, écoles et organisations ont des idées, mais manquent d’outils fiables, de visibilité digitale, de sécurité et d’accompagnement technique. Orbitek clarifie le besoin, conçoit la solution, la développe, la sécurise et accompagne ses utilisateurs.</p>
+      <ol class="steps">
+        <li>Comprendre le problème</li>
+        <li>Concevoir une solution adaptée</li>
+        <li>Développer, tester et sécuriser</li>
+        <li>Livrer, suivre et améliorer</li>
+      </ol>
+      <div class="btns">
+        <a class="btn" href="#realisations">Voir nos réalisations</a>
+        <a class="btn line" href="https://wa.me/22899424087" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
       </div>
     </div>
+    <svg class="mark" viewBox="0 0 100 72" role="img" aria-label="Logo Orbitek : une planète entourée d’une orbite">
+      <g transform="rotate(-25 50 36)">
+        <ellipse cx="50" cy="36" rx="43" ry="19" fill="none" stroke="#1FBBAA" stroke-width="4"/>
+        <circle cx="50" cy="33" r="21" fill="#fff" clip-path="url(#dome)"/>
+        <path d="M7 36A43 19 0 0 0 93 36" fill="none" stroke="#1FBBAA" stroke-width="4" stroke-linecap="round"/>
+        <circle class="sat" r="5" fill="#FDB813"/>
+      </g>
+    </svg>
   </div>
 </section>
-<section class="mission-video section">
-  <div class="container video-grid">
-    <div class="section-head reveal"><span class="eyebrow">Notre mission en action</span><h2>Une vidéo courte pour présenter la vision.</h2><p><!--Cette zone peut recevoir une vidéo officielle de 30 à 60 secondes : problème, solution, équipe, projets et appel à l’action.--></p></div>
-    <div class="video-box reveal delay-1"><div class="play">▶</div><strong>Vidéo Orbitek</strong><span><!--À remplacer par votre vidéo officielle--></span></div>
-  </div>
-</section>
-<section id="services" class="section bg-soft">
-  <div class="container section-head center reveal"><span class="eyebrow">Services</span><h2>Ce que nous construisons</h2><p>Des solutions numériques propres, utiles et adaptées aux besoins réels.</p></div>
-  <div class="container services-grid">
-    <article class="service-card reveal"><div class="icon">💻</div><h3>Développement Web</h3><p>Sites vitrines, plateformes web, tableaux de bord et applications métiers modernes.</p></article>
-    <article class="service-card reveal delay-1"><div class="icon">📱</div><h3>Applications Mobile</h3><p>Applications Android/iOS orientées expérience utilisateur, performance et évolutivité.</p></article>
-    <article class="service-card reveal delay-2"><div class="icon">🔗</div><h3>Backend & API</h3><p>API, bases de données, authentification, logique métier et intégrations techniques.</p></article>
-    <article class="service-card reveal delay-3"><div class="icon">🔐</div><h3>Cybersécurité</h3><p>Conseil, audit de base, durcissement, bonnes pratiques et protection des solutions.</p></article>
-  </div>
-</section>
-<section id="realisations" class="section">
-  <div class="container section-head center reveal"><span class="eyebrow">Nos réalisations</span><h2>Des projets pensés pour résoudre de vrais problèmes</h2><p>Voici quelques solutions portées ou en préparation par Orbitek.</p></div>
-  <div class="container projects-grid">
-    <article class="project-card reveal"><img src="toitdor.jpeg" alt="toitdor"><div class="project-body"><span>Plateforme digitale</span><h3>Toit d'or</h3><p>Plateforme de vente et de location de biens immobiliers avec recherche intelligente.</p></div></article>
-    <article class="project-card reveal delay-1"><img src="Medi.png" alt="MediTrack-Pro"><div class="project-body"><span>HealthTech</span><h3>MediTrack-Pro</h3><p>Solution de suivi médical et de gestion digitale destinée aux structures de santé.</p></div></article>
-    <article class="project-card reveal delay-2"><div class="project-placeholder">SI</div><div class="project-body"><span>Solutions métiers</span><h3>Sites web & outils internes</h3><p>Création de sites professionnels, applications internes et outils adaptés aux PME.</p></div></article>
-  </div>
-</section>
-<section id="pourquoi-nous" class="section bg-soft">
-  <div class="container section-head center reveal"><span class="eyebrow">Pourquoi nous choisir</span><h2>Une équipe jeune, technique et orientée résultat</h2><p>Nous travaillons avec méthode, transparence et volonté d’impact.</p></div>
-  <div class="container why-grid">
-    <div class="why-card reveal"><b>⚡</b><h3>Rapidité</h3><p>Des étapes claires pour passer vite de l’idée à une première version utilisable.</p></div>
-    <div class="why-card reveal delay-1"><b>🔐</b><h3>Sécurité</h3><p>Les bonnes pratiques sont intégrées dès la conception des solutions.</p></div>
-    <div class="why-card reveal delay-2"><b>🤝</b><h3>Accompagnement</h3><p>Nous expliquons, conseillons et restons disponibles après la livraison.</p></div>
-    <div class="why-card reveal delay-3"><b>📈</b><h3>Évolution</h3><p>Nous construisons des bases propres pour faire grandir vos projets.</p></div>
-  </div>
-</section>
-<section id="preuves" class="section trust">
-  <div class="container section-head center reveal"><span class="eyebrow">Preuves & confiance</span><h2>Ce qui peut rassurer nos clients</h2><p>Nous misons sur le concret : projets, compétences, méthode et contact direct.</p></div>
-  <div class="container trust-grid">
-    <div class="trust-item reveal"><strong>Projets réels</strong><span>InnoRent, MediTrack-Pro et solutions web sur mesure.</span></div>
-    <div class="trust-item reveal delay-1"><strong>Compétences techniques</strong><span>Web, mobile, backend, API, réseaux et cybersécurité.</span></div>
-    <div class="trust-item reveal delay-2"><strong>Méthode claire</strong><span>Analyse, cahier de charge, maquette, développement, test et suivi.</span></div>
-    <div class="trust-item reveal delay-3"><strong>Contact direct</strong><span>WhatsApp : +228 99 42 40 87</span></div>
-  </div>
-</section>
+
 <!--
-<section id="reseaux" class="section bg-soft">
-  <div class="container section-head center">
-    <span class="eyebrow">Réseaux sociaux</span>
-    <h2>Suivez Orbitek</h2>
-    <a href="LIEN_LINKEDIN_SMART_INNOVATORS" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="LIEN_TIKTOK_SMART_INNOVATORS" target="_blank" rel="noopener">TikTok</a>
-    <a href="LIEN_FACEBOOK_SMART_INNOVATORS" target="_blank" rel="noopener">Facebook</a>
+<section class="mission-video">
+  <div class="wrap">
+    <h2>Notre mission en action</h2>
+    <p>Une vidéo courte (30 à 60 secondes) : problème, solution, équipe, projets et appel à l’action.</p>
+    <div class="video-box">
+      <video controls poster="" src="VIDEO_ORBITEK.mp4"></video>
+    </div>
   </div>
 </section>
 -->
-<section id="equipe" class="bg-surface">
-  <div class="section-header centered">
-    <div class="section-tag">Notre Équipe</div>
-    <div class="divider center"></div>
-    <h2 class="section-heading">Des esprits créatifs, <em>une seule mission</em></h2>
-    <p class="section-sub">Une équipe soudée, complémentaire et passionnée par la technologie au service des gens.</p>
-  </div>
-  <div class="team-grid">
- <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="Joel.jpeg" alt="" class="member-photo"></div>
-      <div class="member-name">KPETO Kokouvi Joël</div>
-      <div class="member-role">Spécialiste Cybersécurité & Solutions Digitales</div>
-       <div class="team-role">LEAD & COORDINATEUR DES PROJETS</div>
 
-      <p class="team-desc">Pilote la vision de Orbitek et l’orientation cybersécurité. Il veille à ce que chaque solution soit utile, fiable et pensée pour un impact réel.</p>
-      <div class="member-socials">
-        <!--<a href="https://www.linkedin.com/in/kokouvi-joel-kpeto-417768369" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>-->
-
-        <!-- <a href="https://wa.me/22871276330" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
+<section id="services">
+  <div class="wrap">
+    <h2>Ce que nous construisons</h2>
+    <p class="lead">Des solutions numériques propres, utiles et adaptées aux besoins réels.</p>
+    <div class="services">
+      <article class="service"><h3>Développement web</h3><p>Sites vitrines, plateformes web, tableaux de bord et applications métiers modernes.</p></article>
+      <article class="service"><h3>Applications mobiles</h3><p>Applications Android et iOS pensées pour l’expérience utilisateur, la performance et l’évolutivité.</p></article>
+      <article class="service"><h3>Backend et API</h3><p>API, bases de données, authentification, logique métier et intégrations techniques.</p></article>
+      <article class="service"><h3>Cybersécurité</h3><p>Conseil, audit de base, durcissement, bonnes pratiques et protection des solutions.</p></article>
     </div>
-
-    <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="Paul.jpg" alt="" class="member-photo"></div>
-      <div class="member-name">ALOSSE Kokou Paul</div>
-      <div class="member-role">Technicien supérieur en ophtalmologie</div>
-      <div class="team-role">COORDINATEUR ADJOINT</div>
-
-      <p class="team-desc">Porte la vision métier et utilisateur de Orbitek. Il contribue à orienter les projets selon les besoins réels du terrain et veille à transformer les problématiques identifiées en solutions utiles, accessibles et à impact.</p>
-      <div class="member-socials">
-       <!--  <a href="https://wa.me/22890668712" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
-    </div>
-
-    <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="Glorie.jpeg" alt="" class="member-photo"></div>
-      <div class="member-name">LAWSON ADJANYRAKU Nadou Glorie</div>
-      <div class="member-role">Ingénieure logiciel </div>
-      
-      <p class="team-desc">Travaille sur le développement logiciel avec une attention particulière à la qualité, transforme les concepts en applications, l’expérience utilisateur et la cohérence des interfaces.</p>
-      <div class="member-socials">
-        <!-- <a href="https://www.linkedin.com/in/nadou-glorie-lawson-adjanyraku-40b975350?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a> -->
-        <!-- <a href=" https://github.com/gloglo3005" target="_blank" class="social-link" title="GitHub">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
-          </svg>
-        </a> -->
-       <!--  <a href="https://wa.me/22872548999" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
-    </div>
-
-    <!--  -->
-    <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="Frédéric.png" alt="" class="member-photo"></div>
-      <div class="member-name">GAHOUNZO Koffi</div>
-      <div class="member-role">Développeur web</div>
-      
-      <p class="team-desc">Intervient sur la conception de sites et d’applications web modernes. Il transforme les besoins clients en interfaces simples, propres et efficaces.</p>
-      <div class="member-socials">
-        <!-- <a href="https://www.linkedin.com/in/frederic-gahounzo-541650350/" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a> -->
-       <!--  <a href="https://wa.me/22879703458" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
-    </div>
-
-    <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="grace.jpeg" alt="" class="member-photo"></div>
-      <div class="member-name">ATTIOGBE Grâce</div>
-      <div class="member-role">Ingénieure en conception numérique et design UI/UX</div>
-      
-      <p class="team-desc">Spécialisée en conception de maquettes web et mobiles, en design UI/UX et en création de logos. Elle conçoit des interfaces modernes, intuitives et adaptées aux besoins des utilisateurs.</p>
-      <div class="member-socials">
-        <!-- <a href="https://www.linkedin.com/in/frederic-gahounzo-541650350/" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a> -->
-       <!--  <a href="https://wa.me/22879703458" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
-    </div>
-
-    <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="JP.png" alt="" class="member-photo"></div>
-      <div class="member-name">KLOUVI Kokou Jean-Paul</div>
-      <div class="member-role">Architecture & Solutions</div>
-
-      <p class="team-desc">Participe à la conception et au développement de solutions logicielles robustes. Il travaille sur la logique applicative, la structure du code et la fiabilité des produits, réfléchit à la structure technique et aux choix technologiques</p>
-      <div class="member-socials">
-        <!-- <a href="https://www.linkedin.com/in/kokou-jean-paul-klouvi-174418295?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a> -->
-        <!-- <a href="https://wa.me/22897629709" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
-    </div>
-
-    <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="Salomon.jpeg" alt="" class="member-photo"></div>
-      <div class="member-name">KOUMEDJINA Fiagan Salomon</div>
-      <div class="member-role"> Développeur Fullstack | Créateur d’applications & contenu tech</div>
-
-      <p class="team-desc">Développe des applications web complètes et contribue à la création de contenus tech. Il apporte une approche pratique, créative et orientée produit.</p>
-      <div class="member-socials">
-        <!-- <a href="https://www.linkedin.com/in/koumedjina-ing%C3%A9nieur-en-application-376b5a343/" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a> -->
-        <!-- <a href="https://wa.me/22892627449" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
-    </div>
-
-    <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="perpetue.jpeg" alt="" class="member-photo"></div>
-      <div class="member-name">KANDA Essossolam Perpetue</div>
-      <div class="member-role">Ingénieure en Intelligence Artificielle et Big Data</div>
-
-      <p class="team-desc">Spécialisée en intelligence artificielle et Big Data, elle exploite les données et les technologies d’IA pour développer des solutions intelligentes, automatiser les tâches et faciliter la prise de décision.</p>
-      <div class="member-socials">
-        <!-- <a href="https://www.linkedin.com/in/koumedjina-ing%C3%A9nieur-en-application-376b5a343/" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a> -->
-        <!-- <a href="https://wa.me/22892627449" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-      </div>
-    </div>
-    
-    <!-- <div class="team-card reveal">
-      <div class="photo-wrapper"><img src="Achille.jpg" alt="" class="member-photo"></div>
-      <div class="member-name">BOSSOU Achille</div>
-      <div class="member-role">Ingénieur en systèmes et réseaux informatiques</div>
-      
-      <p class="team-desc">Spécialisé dans les systèmes, réseaux et infrastructures informatiques. Il renforce la stabilité, la connectivité et la sécurité technique des solutions.</p>
-      <div class="member-socials">
-        <a href=" https://github.com/AchilleStranger?tab=overview&from=2025-10-01&to=2025-10-31" target="_blank" class="social-link" title="GitHub">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
-          </svg>
-        </a>
-        <a href="https://wa.me/22899456735" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a>
-      </div>
-    </div> -->
-    
-<div class="team-card reveal">
-      <div class="photo-wrapper"><img src="Tite.jpg" alt="" class="member-photo"></div>
-      <div class="member-name">AKPAGLO Kokou Tite</div>
-      <div class="member-role">Ingénieur logiciel</div>
-      
-      <p class="team-desc">Contribue au développement logiciel et à la mise en place de fonctionnalités utiles. Il intervient sur la construction d’applications claires, maintenables et évolutives.</p>
-      <div class="member-socials">
-        <!-- <a href="https://www.linkedin.com/in/kokou-tite-akpaglo-37632738b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-link" title="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a> -->
-        <!-- <a href="https://wa.me/22899649506" target="_blank" class="social-link" title="WhatsApp">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.424A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.65-.513-5.16-1.406l-.371-.22-3.818.877.906-3.701-.242-.381A9.937 9.937 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-  </svg>
-</a> -->
-    
-      </div>
-    </div>
-
-  </div>
   </div>
 </section>
 
+<section id="realisations" class="dark">
+  <div class="wrap">
+    <h2>Des projets pensés pour résoudre de vrais problèmes</h2>
+    <p class="lead">Quelques solutions portées ou en préparation par Orbitek.</p>
+    <div class="projects">
+      <a class="project" href="https://toitdor.com" target="_blank" rel="noopener"><img src="toitdor.jpeg" alt="Plateforme Toit d'or" loading="lazy"><div class="t"><small>Plateforme digitale</small><h3>Toit d'or</h3><p>Plateforme de vente et de location de biens immobiliers avec recherche intelligente.</p><span class="visit">Visiter toitdor.com</span></div></a>
+      <article class="project"><img src="Medi.png" alt="MediTrack-Pro" loading="lazy"><div class="t"><small>HealthTech</small><h3>MediTrack-Pro</h3><p>Solution de suivi médical et de gestion digitale destinée aux structures de santé.</p></div></article>
+      <article class="project"><div class="ph"><svg viewBox="0 0 100 72" style="--planet:#fff" aria-hidden="true"><use href="#logo"/></svg></div><div class="t"><small>Solutions métiers</small><h3>Sites web et outils internes</h3><p>Création de sites professionnels, d’applications internes et d’outils adaptés aux PME.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi-nous">
+  <div class="wrap">
+    <h2>Une équipe jeune, technique et orientée résultat</h2>
+    <p class="lead">Nous travaillons avec méthode, transparence et volonté d’impact.</p>
+    <div class="why">
+      <div><h3>Rapidité</h3><p>Des étapes claires pour passer vite de l’idée à une première version utilisable.</p></div>
+      <div><h3>Sécurité</h3><p>Les bonnes pratiques sont intégrées dès la conception des solutions.</p></div>
+      <div><h3>Accompagnement</h3><p>Nous expliquons, conseillons et restons disponibles après la livraison.</p></div>
+      <div><h3>Évolution</h3><p>Nous construisons des bases propres pour faire grandir vos projets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="equipe" class="team-sec">
+  <div class="wrap">
+    <h2>Des esprits créatifs, une seule mission</h2>
+    <p class="lead">Une équipe soudée, complémentaire et passionnée par la technologie au service des gens.</p>
+    <div class="team">
+      <article class="member"><img src="Joel.jpeg" alt="KPETO Kokouvi Joël" loading="lazy"><div class="b"><span class="tag">Lead et coordinateur des projets</span><h3>KPETO Kokouvi Joël</h3><p class="role">Spécialiste cybersécurité et solutions digitales</p><p>Pilote la vision d’Orbitek et l’orientation cybersécurité. Il veille à ce que chaque solution soit utile, fiable et pensée pour un impact réel.</p></div></article>
+      <article class="member"><img src="Paul.jpg" alt="ALOSSE Kokou Paul" loading="lazy"><div class="b"><span class="tag">Coordinateur adjoint</span><h3>ALOSSE Kokou Paul</h3><p class="role">Technicien supérieur en ophtalmologie</p><p>Porte la vision métier et utilisateur d’Orbitek. Il oriente les projets selon les besoins réels du terrain et transforme les problématiques identifiées en solutions utiles, accessibles et à impact.</p></div></article>
+      <article class="member"><img src="Glorie.jpeg" alt="LAWSON ADJANYRAKU Nadou Glorie" loading="lazy"><div class="b"><h3>LAWSON ADJANYRAKU Nadou Glorie</h3><p class="role">Ingénieure logiciel</p><p>Travaille sur le développement logiciel avec une attention particulière à la qualité, transforme les concepts en applications, l’expérience utilisateur et la cohérence des interfaces.</p></div></article>
+      <article class="member"><img src="Frédéric.png" alt="GAHOUNZO Koffi" loading="lazy"><div class="b"><h3>GAHOUNZO Koffi</h3><p class="role">Développeur Web & Mobile</p><p>Intervient sur la conception de sites et d’applications web modernes. Il transforme les besoins clients en interfaces simples, propres et efficaces.</p></div></article>
+      <article class="member"><img src="grace.jpeg" alt="ATTIOGBE Grâce" loading="lazy"><div class="b"><h3>ATTIOGBE Grâce</h3><p class="role">Ingénieure en conception numérique et design UI/UX</p><p>Spécialisée en conception de maquettes web et mobiles, en design UI/UX et en création de logos. Elle conçoit des interfaces modernes, intuitives et adaptées aux besoins des utilisateurs.</p></div></article>
+      <article class="member"><img src="JP.png" alt="KLOUVI Kokou Jean-Paul" loading="lazy"><div class="b"><h3>KLOUVI Kokou Jean-Paul</h3><p class="role">Architecture et solutions</p><p>Participe à la conception et au développement de solutions logicielles robustes. Il travaille sur la logique applicative, la structure du code et la fiabilité des produits, et réfléchit aux choix technologiques.</p></div></article>
+      <article class="member"><img src="Salomon.jpeg" alt="KOUMEDJINA Fiagan Salomon" loading="lazy"><div class="b"><h3>KOUMEDJINA Fiagan Salomon</h3><p class="role">Développeur fullstack, créateur d’applications et de contenu tech</p><p>Développe des applications web complètes et contribue à la création de contenus tech. Il apporte une approche pratique, créative et orientée produit.</p></div></article>
+      <article class="member"><img src="perpetue.jpeg" alt="KANDA Essossolam Perpetue" loading="lazy"><div class="b"><h3>KANDA Essossolam Perpetue</h3><p class="role">Ingénieure en intelligence artificielle et Big Data</p><p>Exploite les données et les technologies d’IA pour développer des solutions intelligentes, automatiser les tâches et faciliter la prise de décision.</p></div></article>
+      <article class="member"><img src="Tite.jpg" alt="AKPAGLO Kokou Tite" loading="lazy"><div class="b"><h3>AKPAGLO Kokou Tite</h3><p class="role">Ingénieur logiciel</p><p>Contribue au développement logiciel et à la mise en place de fonctionnalités utiles. Il construit des applications claires, maintenables et évolutives.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact dark">
+  <div class="wrap">
+    <div>
+      <h2>Construisons ensemble l’innovation de demain.</h2>
+      <p class="lead">Notre équipe multidisciplinaire transforme vos défis en solutions numériques concrètes. Réponse sous 24 h.</p>
+      <ul class="infos">
+        <li><b>Email</b><a href="mailto:smartinnovators294@gmail.com">smartinnovators294@gmail.com</a></li>
+        <li><b>Téléphone</b><a href="tel:+22899424087">+228 99 42 40 87</a></li>
+        <li><b>Bureau</b>Lomé, Togo</li>
+        <li><b>Disponibilité</b>Lundi – vendredi, 08 h – 18 h</li>
+      </ul>
+    </div>
+    <form id="contactForm" action="https://formspree.io/f/xdayywlw" method="POST">
+      <h3>Envoyez-nous un message</h3>
+      <p>Décrivez votre projet, nous vous répondons sous 24 heures.</p>
+      <div class="two">
+        <div><label for="nom">Nom *</label><input id="nom" name="nom" required autocomplete="family-name"></div>
+        <div><label for="prenom">Prénom *</label><input id="prenom" name="prenom" required autocomplete="given-name"></div>
+      </div>
+      <div class="two">
+        <div><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" placeholder="+228 00 00 00 00" autocomplete="tel"></div>
+      </div>
+      <label for="service">Service souhaité *</label>
+      <select id="service" name="service" required>
+        <option value="">Choisissez un service</option>
+        <option>Développement web</option>
+        <option>Application mobile</option>
+        <option>Backend et API</option>
+        <option>Cybersécurité</option>
+        <option>Projet complet / solution sur mesure</option>
+      </select>
+      <label for="message">Votre message *</label>
+      <textarea id="message" name="message" placeholder="Décrivez votre projet, vos besoins ou votre question" required></textarea>
+      <button type="submit" class="btn">Envoyer la demande</button>
+      <div id="ok" class="msg ok" role="status">Votre message a bien été envoyé. Nous vous répondrons sous 24 heures.</div>
+      <div id="err" class="msg err" role="alert">L’envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp.</div>
+    </form>
+  </div>
+</section>
 </main>
 
-<section id="contact" class="section contact-pro-section">
-  <div class="container contact-pro-grid">
-
-    <div class="contact-pro-info reveal">
-      <span class="eyebrow contact-eyebrow">Contact</span>
-      <h2>Construisons ensemble l'innovation de demain.</h2>
-      <p>
-        Notre équipe multidisciplinaire est prête à transformer vos défis en
-        solutions numériques concrètes. Réponse garantie sous 24h.
-      </p>
-
-      <div class="contact-info-list">
-        <div class="contact-info-card">
-          <div class="contact-info-icon">✉️</div>
-          <div>
-            <strong>Email</strong>
-            <span>smartinnovators294@gmail.com</span>
-          </div>
-        </div>
-
-        <div class="contact-info-card">
-          <div class="contact-info-icon">📞</div>
-          <div>
-            <strong>Téléphone</strong>
-            <span>+228 99 42 40 87</span>
-          </div>
-        </div>
-
-        <div class="contact-info-card">
-          <div class="contact-info-icon">📍</div>
-          <div>
-            <strong>Bureau</strong>
-            <span>Lomé, Togo</span>
-          </div>
-        </div>
-
-        <div class="contact-info-card">
-          <div class="contact-info-icon">⏱️</div>
-          <div>
-            <strong>Disponibilité</strong>
-            <span>Lun – Ven, 08h00 – 18h00</span>
-          </div>
-        </div>
-      </div>
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#accueil" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span>Orbi<b>tek</b></span></a>
+      <p>Une technologie à portée mondiale. Lomé, Togo.</p>
     </div>
-
-    <form id="contactForm" action="https://formspree.io/f/xdayywlw" method="POST" class="contact-pro-form reveal delay-1">
-      <div class="form-title">
-        <span>💬</span>
-        <div>
-          <h3>Envoyez-nous un message</h3>
-          <p>Remplissez le formulaire ci-dessous et notre équipe vous répondra sous 24 heures.</p>
-        </div>
-      </div>
-
-      <div class="form-two">
-        <div class="form-group">
-          <label for="nom">Nom *</label>
-          <input id="nom" name="nom" type="text" placeholder="Votre nom" required>
-        </div>
-
-        <div class="form-group">
-          <label for="prenom">Prénom *</label>
-          <input id="prenom" name="prenom" type="text" placeholder="Votre prénom" required>
-        </div>
-      </div>
-
-      <div class="form-two">
-        <div class="form-group">
-          <label for="email">Email *</label>
-          <input id="email" name="email" type="email" placeholder="votre@email.com" required>
-        </div>
-
-        <div class="form-group">
-          <label for="telephone">Téléphone</label>
-          <input id="telephone" name="telephone" type="tel" placeholder="+228 00 00 00 00">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="service">Service souhaité *</label>
-        <select id="service" name="service" required>
-          <option value="">Choisissez un service.....</option>
-          <option>Développement Web</option>
-          <option>Application Mobile</option>
-          <option>Backend & API</option>
-          <option>Cybersécurité</option>
-          <option>Projet complet / solution sur mesure</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="message">Votre message *</label>
-        <textarea id="message" name="message" placeholder="Décrivez votre projet, vos besoins ou votre question..." required></textarea>
-      </div>
-
-      <button type="submit" class="contact-submit">Envoyer la demande 🚀</button>
-    
-      <div id="formSuccess" class="form-success">
-        ✅ Votre message a été envoyé avec succès. Nous vous répondrons sous 24 heures.
-      </div>
-
-    </form>
-
+    <div><h4>Navigation</h4><a href="#services">Services</a><a href="#realisations">Nos réalisations</a><a href="#equipe">Équipe</a><a href="#contact">Contact</a></div>
+    <div><h4>Contact</h4><a href="https://wa.me/22899424087" target="_blank" rel="noopener">WhatsApp : +228 99 42 40 87</a><a href="mailto:smartinnovators294@gmail.com">smartinnovators294@gmail.com</a></div>
   </div>
-</section>
+  <p class="copy">© 2026 Orbitek. Tous droits réservés.</p>
+</footer>
 
-<footer class="footer"><div class="container footer-grid"><div><strong>Orbitek</strong><p>Une technologie à portée mondiale — Lomé, Togo.</p></div><div><h4>Navigation</h4><a href="#services">Services</a><a href="#realisations">Nos réalisations</a><a href="#equipe">Équipe</a></div><div><h4>Contact</h4><a href="https://wa.me/22871276330" target="_blank" rel="noopener">WhatsApp : +228 71 27 63 30</a><!-- <a href="mailto:contact@smartinnovators.tech">contact@smartinnovators.tech</a> --></div></div><div class="footer-bottom">© 2026 Orbitek. Tous droits réservés.</div></footer>
-<script src="script.js"></script>
+<script>
+(function(){
+  var b=document.getElementById('burger'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  var top=document.querySelector('.top');
+  function sc(){top.classList.toggle('sc',window.scrollY>10)}
+  sc();window.addEventListener('scroll',sc,{passive:true});
+  var els=document.querySelectorAll('main section:not(.hero) h2,main section:not(.hero) .lead,.service,.project,.why>div,.member,.infos li,form');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){
+      if(!x.isIntersecting)return;var t=x.target;t.classList.add('in');io.unobserve(t);
+      setTimeout(function(){t.classList.remove('rv','in')},1400);
+    })},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){
+      var i=Array.prototype.indexOf.call(el.parentNode.children,el);
+      el.style.setProperty('--d',(i%4)*.09+'s');el.classList.add('rv');io.observe(el);
+    });
+  }
+  var f=document.getElementById('contactForm'),ok=document.getElementById('ok'),er=document.getElementById('err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();ok.style.display=er.style.display='none';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
+      .then(function(r){if(!r.ok)throw 0;f.reset();ok.style.display='block'})
+      .catch(function(){er.style.display='block'});
+  });
+})();
+</script>
 </body>
 </html>
