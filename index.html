@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbitek — Une technologie à portée mondiale</title>
 <meta name="description" content="Orbitek conçoit, développe et sécurise des solutions numériques : sites web, applications mobiles, API et cybersécurité. Lomé, Togo.">
+<meta name="theme-color" content="#0B1B3A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Orbitek">
+<meta property="og:title" content="Orbitek — Une technologie à portée mondiale">
+<meta property="og:description" content="Sites web, applications mobiles, API et cybersécurité. Orbitek transforme des problèmes réels en solutions numériques utiles.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Orbitek","slogan":"Une technologie à portée mondiale","email":"smartinnovators294@gmail.com","telephone":"+22899424087","address":{"@type":"PostalAddress","addressLocality":"Lomé","addressCountry":"TG"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%230B1B3A'/%3E%3Cellipse cx='64' cy='66' rx='46' ry='20' transform='rotate(-25 64 66)' fill='none' stroke='%231FBBAA' stroke-width='8'/%3E%3Ccircle cx='62' cy='62' r='20' fill='%23fff'/%3E%3Ccircle cx='96' cy='38' r='9' fill='%23FDB813'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +45,8 @@ h2{font-size:clamp(1.8rem,3.4vw,2.6rem);max-width:20ch}
 .brand{display:flex;align-items:center;gap:12px;font-size:1.55rem;font-weight:700;color:#fff;letter-spacing:-.02em}
 .brand svg{width:46px;height:33px}
 .brand b{color:var(--green-hi);font-weight:700}
+.word{display:flex;flex-direction:column;line-height:1.05}
+.word small{color:var(--gold);font-size:.68rem;font-weight:500;letter-spacing:.01em;margin-top:4px;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:6px}
 .nav a{color:#fff;padding:10px 16px;border-radius:8px;font-weight:500;transition:color .2s}
 .nav a:hover{color:var(--green)}
@@ -160,6 +170,20 @@ footer a:hover{color:var(--green)}
 .member:hover img{transform:scale(1.04)}
 .member{overflow:hidden}
 
+/* Améliorations */
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:12px;top:12px;z-index:100;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:700}
+.nav a.act:not(.btn){color:var(--green)}
+.nav a.act:not(.btn)::after{transform:scaleX(1)}
+.project .ph{background:linear-gradient(135deg,var(--navy) 30%,#1d3f73)}
+.project .ph svg{width:140px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--green);color:var(--navy);font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s,background .2s}
+.wa:hover{background:var(--green-hi);transform:translateY(-3px)}
+.wa svg{width:24px;height:24px;fill:var(--navy);flex:none}
+.wa::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--green);animation:ring 2.6s ease-out infinite}
+@keyframes ring{to{transform:scale(1.35);opacity:0}}
+@media(max-width:560px){.wa span{display:none}.wa{padding:15px}}
+
 @media(max-width:960px){
  .hero .wrap,.contact .wrap{grid-template-columns:1fr;gap:44px}
  .mark{max-width:300px}
@@ -187,6 +211,7 @@ footer a:hover{color:var(--green)}
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -206,7 +231,7 @@ footer a:hover{color:var(--green)}
   <div class="wrap">
     <a href="#accueil" class="brand" aria-label="Orbitek, accueil">
       <svg aria-hidden="true"><use href="#logo"/></svg>
-      <span>Orbi<b>tek</b></span>
+      <span class="word">Orbi<b>tek</b><small>Une technologie à portée mondiale</small></span>
     </a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav">
@@ -219,7 +244,7 @@ footer a:hover{color:var(--green)}
   </div>
 </header>
 
-<main>
+<main id="main">
 <section id="accueil" class="hero dark">
   <div class="wrap">
     <div>
@@ -277,8 +302,8 @@ footer a:hover{color:var(--green)}
     <h2>Des projets pensés pour résoudre de vrais problèmes</h2>
     <p class="lead">Quelques solutions portées ou en préparation par Orbitek.</p>
     <div class="projects">
-      <a class="project" href="https://toitdor.com" target="_blank" rel="noopener"><img src="toitdor.jpeg" alt="Plateforme Toit d'or" loading="lazy"><div class="t"><small>Plateforme digitale</small><h3>Toit d'or</h3><p>Plateforme de vente et de location de biens immobiliers avec recherche intelligente.</p><span class="visit">Visiter toitdor.com</span></div></a>
-      <article class="project"><img src="Medi.png" alt="MediTrack-Pro" loading="lazy"><div class="t"><small>HealthTech</small><h3>MediTrack-Pro</h3><p>Solution de suivi médical et de gestion digitale destinée aux structures de santé.</p></div></article>
+      <a class="project" href="https://toitdor.com" target="_blank" rel="noopener"><img src="toitdor.jpeg" alt="Plateforme Toit d'or" loading="lazy" decoding="async"><div class="t"><small>Plateforme digitale</small><h3>Toit d'or</h3><p>Plateforme de vente et de location de biens immobiliers avec recherche intelligente.</p><span class="visit">Visiter toitdor.com</span></div></a>
+      <article class="project"><img src="Medi.png" alt="MediTrack-Pro" loading="lazy" decoding="async"><div class="t"><small>HealthTech</small><h3>MediTrack-Pro</h3><p>Solution de suivi médical et de gestion digitale destinée aux structures de santé.</p></div></article>
       <article class="project"><div class="ph"><svg viewBox="0 0 100 72" style="--planet:#fff" aria-hidden="true"><use href="#logo"/></svg></div><div class="t"><small>Solutions métiers</small><h3>Sites web et outils internes</h3><p>Création de sites professionnels, d’applications internes et d’outils adaptés aux PME.</p></div></article>
     </div>
   </div>
@@ -302,15 +327,15 @@ footer a:hover{color:var(--green)}
     <h2>Des esprits créatifs, une seule mission</h2>
     <p class="lead">Une équipe soudée, complémentaire et passionnée par la technologie au service des gens.</p>
     <div class="team">
-      <article class="member"><img src="Joel.jpeg" alt="KPETO Kokouvi Joël" loading="lazy"><div class="b"><span class="tag">Lead et coordinateur des projets</span><h3>KPETO Kokouvi Joël</h3><p class="role">Spécialiste cybersécurité et solutions digitales</p><p>Pilote la vision d’Orbitek et l’orientation cybersécurité. Il veille à ce que chaque solution soit utile, fiable et pensée pour un impact réel.</p></div></article>
-      <article class="member"><img src="Paul.jpg" alt="ALOSSE Kokou Paul" loading="lazy"><div class="b"><span class="tag">Coordinateur adjoint</span><h3>ALOSSE Kokou Paul</h3><p class="role">Technicien supérieur en ophtalmologie</p><p>Porte la vision métier et utilisateur d’Orbitek. Il oriente les projets selon les besoins réels du terrain et transforme les problématiques identifiées en solutions utiles, accessibles et à impact.</p></div></article>
-      <article class="member"><img src="Glorie.jpeg" alt="LAWSON ADJANYRAKU Nadou Glorie" loading="lazy"><div class="b"><h3>LAWSON ADJANYRAKU Nadou Glorie</h3><span class="tag">Cheffe de l'équipe technique</span><p class="role">Ingénieure logiciel</p><p>Dirige l'équipe technique d'Orbitek et veille à la qualité de chaque livraison. Elle transforme les besoins en applications fiables, coordonne les développeurs et garantit la cohérence des interfaces et de l'expérience utilisateur.</p></div></article>
-      <article class="member"><img src="Frédéric.png" alt="GAHOUNZO Koffi" loading="lazy"><div class="b"><h3>GAHOUNZO Koffi</h3><p class="role">Développeur Web & Mobile</p><p>Intervient sur la conception de sites et d’applications web modernes. Il transforme les besoins clients en interfaces simples, propres et efficaces.</p></div></article>
-      <article class="member"><img src="grace.jpeg" alt="ATTIOGBE Grâce" loading="lazy"><div class="b"><h3>ATTIOGBE Grâce</h3><p class="role">Ingénieure en conception numérique et design UI/UX</p><p>Spécialisée en conception de maquettes web et mobiles, en design UI/UX et en création de logos. Elle conçoit des interfaces modernes, intuitives et adaptées aux besoins des utilisateurs.</p></div></article>
-      <article class="member"><img src="JP.png" alt="KLOUVI Kokou Jean-Paul" loading="lazy"><div class="b"><h3>KLOUVI Kokou Jean-Paul</h3><p class="role">Architecture et solutions</p><p>Participe à la conception et au développement de solutions logicielles robustes. Il travaille sur la logique applicative, la structure du code et la fiabilité des produits, et réfléchit aux choix technologiques.</p></div></article>
-      <article class="member"><img src="Salomon.jpeg" alt="KOUMEDJINA Fiagan Salomon" loading="lazy"><div class="b"><h3>KOUMEDJINA Fiagan Salomon</h3><p class="role">Développeur fullstack, créateur d’applications et de contenu tech</p><p>Développe des applications web complètes et contribue à la création de contenus tech. Il apporte une approche pratique, créative et orientée produit.</p></div></article>
-      <article class="member"><img src="perpetue.jpeg" alt="KANDA Essossolam Perpetue" loading="lazy"><div class="b"><h3>KANDA Essossolam Perpetue</h3><p class="role">Ingénieure en intelligence artificielle et Big Data</p><p>Exploite les données et les technologies d’IA pour développer des solutions intelligentes, automatiser les tâches et faciliter la prise de décision.</p></div></article>
-      <article class="member"><img src="Tite.jpg" alt="AKPAGLO Kokou Tite" loading="lazy"><div class="b"><h3>AKPAGLO Kokou Tite</h3><p class="role">Ingénieur logiciel</p><p>Contribue au développement logiciel et à la mise en place de fonctionnalités utiles. Il construit des applications claires, maintenables et évolutives.</p></div></article>
+      <article class="member"><img src="Joel.jpeg" alt="KPETO Kokouvi Joël" loading="lazy" decoding="async"><div class="b"><span class="tag">Lead et coordinateur des projets</span><h3>KPETO Kokouvi Joël</h3><p class="role">Spécialiste cybersécurité et solutions digitales</p><p>Pilote la vision d’Orbitek et l’orientation cybersécurité. Il veille à ce que chaque solution soit utile, fiable et pensée pour un impact réel.</p></div></article>
+      <article class="member"><img src="Paul.jpg" alt="ALOSSE Kokou Paul" loading="lazy" decoding="async"><div class="b"><span class="tag">Coordinateur adjoint</span><h3>ALOSSE Kokou Paul</h3><p class="role">Technicien supérieur en ophtalmologie</p><p>Porte la vision métier et utilisateur d’Orbitek. Il oriente les projets selon les besoins réels du terrain et transforme les problématiques identifiées en solutions utiles, accessibles et à impact.</p></div></article>
+      <article class="member"><img src="Glorie.jpeg" alt="LAWSON ADJANYRAKU Nadou Glorie" loading="lazy" decoding="async"><div class="b"><h3>LAWSON ADJANYRAKU Nadou Glorie</h3><span class="tag">Cheffe de l'équipe technique</span><p class="role">Ingénieure logiciel</p><p>Dirige l'équipe technique d'Orbitek et veille à la qualité de chaque livraison. Elle transforme les besoins en applications fiables, coordonne les développeurs et garantit la cohérence des interfaces et de l'expérience utilisateur.</p></div></article>
+      <article class="member"><img src="Frédéric.png" alt="GAHOUNZO Koffi" loading="lazy" decoding="async"><div class="b"><h3>GAHOUNZO Koffi</h3><p class="role">Développeur Web & Mobile</p><p>Intervient sur la conception de sites et d’applications web modernes. Il transforme les besoins clients en interfaces simples, propres et efficaces.</p></div></article>
+      <article class="member"><img src="grace.jpeg" alt="ATTIOGBE Grâce" loading="lazy" decoding="async"><div class="b"><h3>ATTIOGBE Grâce</h3><p class="role">Ingénieure en conception numérique et design UI/UX</p><p>Spécialisée en conception de maquettes web et mobiles, en design UI/UX et en création de logos. Elle conçoit des interfaces modernes, intuitives et adaptées aux besoins des utilisateurs.</p></div></article>
+      <article class="member"><img src="JP.png" alt="KLOUVI Kokou Jean-Paul" loading="lazy" decoding="async"><div class="b"><h3>KLOUVI Kokou Jean-Paul</h3><p class="role">Architecture et solutions</p><p>Participe à la conception et au développement de solutions logicielles robustes. Il travaille sur la logique applicative, la structure du code et la fiabilité des produits, et réfléchit aux choix technologiques.</p></div></article>
+      <article class="member"><img src="Salomon.jpeg" alt="KOUMEDJINA Fiagan Salomon" loading="lazy" decoding="async"><div class="b"><h3>KOUMEDJINA Fiagan Salomon</h3><p class="role">Développeur fullstack, créateur d’applications et de contenu tech</p><p>Développe des applications web complètes et contribue à la création de contenus tech. Il apporte une approche pratique, créative et orientée produit.</p></div></article>
+      <article class="member"><img src="perpetue.jpeg" alt="KANDA Essossolam Perpetue" loading="lazy" decoding="async"><div class="b"><h3>KANDA Essossolam Perpetue</h3><p class="role">Ingénieure en intelligence artificielle et Big Data</p><p>Exploite les données et les technologies d’IA pour développer des solutions intelligentes, automatiser les tâches et faciliter la prise de décision.</p></div></article>
+      <article class="member"><img src="Tite.jpg" alt="AKPAGLO Kokou Tite" loading="lazy" decoding="async"><div class="b"><h3>AKPAGLO Kokou Tite</h3><p class="role">Ingénieur logiciel</p><p>Contribue au développement logiciel et à la mise en place de fonctionnalités utiles. Il construit des applications claires, maintenables et évolutives.</p></div></article>
     </div>
   </div>
 </section>
@@ -328,6 +353,8 @@ footer a:hover{color:var(--green)}
       </ul>
     </div>
     <form id="contactForm" action="https://formspree.io/f/xdayywlw" method="POST">
+      <input type="hidden" name="_subject" value="Nouveau message depuis le site Orbitek">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <h3>Envoyez-nous un message</h3>
       <p>Décrivez votre projet, nous vous répondons sous 24 heures.</p>
       <div class="two">
@@ -369,6 +396,10 @@ footer a:hover{color:var(--green)}
   <p class="copy">© 2026 Orbitek. Tous droits réservés.</p>
 </footer>
 
+<a class="wa" href="https://wa.me/22899424087?text=Bonjour%20Orbitek%2C%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener" aria-label="Écrire à Orbitek sur WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/></svg><span>WhatsApp</span>
+</a>
+
 <script>
 (function(){
   var b=document.getElementById('burger'),n=document.getElementById('nav');
@@ -388,12 +419,20 @@ footer a:hover{color:var(--green)}
       el.style.setProperty('--d',(i%4)*.09+'s');el.classList.add('rv');io.observe(el);
     });
   }
+  var links=document.querySelectorAll('.nav a:not(.btn)');
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(en){en.forEach(function(x){
+      if(!x.isIntersecting)return;
+      links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+x.target.id)});
+    })},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(sec){spy.observe(sec)});
+  }
   var f=document.getElementById('contactForm'),ok=document.getElementById('ok'),er=document.getElementById('err');
   f.addEventListener('submit',function(e){
-    e.preventDefault();ok.style.display=er.style.display='none';
+    var bt=f.querySelector('button');e.preventDefault();ok.style.display=er.style.display='none';bt.disabled=true;bt.textContent='Envoi en cours…';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
       .then(function(r){if(!r.ok)throw 0;f.reset();ok.style.display='block'})
-      .catch(function(){er.style.display='block'});
+      .catch(function(){er.style.display='block'}).then(function(){bt.disabled=false;bt.textContent='Envoyer la demande'});
   });
 })();
 </script>
