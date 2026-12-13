@@ -46,6 +46,7 @@ h2{font-size:clamp(1.8rem,3.4vw,2.6rem);max-width:20ch}
 .brand svg{width:46px;height:33px}
 .brand b{color:var(--green-hi);font-weight:700}
 .word{display:flex;flex-direction:column;line-height:1.05}
+.word .nm{white-space:nowrap}
 .word small{color:var(--gold);font-size:.68rem;font-weight:500;letter-spacing:.01em;margin-top:4px;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:6px}
 .nav a{color:#fff;padding:10px 16px;border-radius:8px;font-weight:500;transition:color .2s}
@@ -231,7 +232,7 @@ footer a:hover{color:var(--green)}
   <div class="wrap">
     <a href="#accueil" class="brand" aria-label="Orbitek, accueil">
       <svg aria-hidden="true"><use href="#logo"/></svg>
-      <span class="word">Orbi<b>tek</b><small>Une technologie à portée mondiale</small></span>
+      <span class="word"><span class="nm">Orbi<b>tek</b></span><small>Une technologie à portée mondiale</small></span>
     </a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav">
